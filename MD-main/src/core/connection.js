@@ -7,10 +7,12 @@ const {
   useMultiFileAuthState,
   makeCacheableSignalKeyStore,
   fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
   DisconnectReason,
   Browsers,
 } = require("@whiskeysockets/baileys");
 const { LRU } = require("./lru");
+const waVersion = require("./waversion");
 const { maskJid } = require("../logger");
 
 const SESSION_POLL_MS = 10000;
@@ -56,6 +58,8 @@ function createConnection(app, dispatcher, baileysLogger, { onOpen } = {}) {
   let attempt = 0;
   let timer = null;
   let waitingLogged = false;
+  let lastVersionLog = "";
+  let currentVersion;
 
   const setState = (s) => {
     app.health.state = s;
@@ -137,7 +141,13 @@ function createConnection(app, dispatcher, baileysLogger, { onOpen } = {}) {
     let version;
     try {
       ({ state: auth, saveCreds } = await useMultiFileAuthState(dir));
-      ({ version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined })));
+      // WhatsApp refuses an outdated version with 405 on every try: see core/waversion.js.
+      let source;
+      ({ version, source } = await waVersion.resolveVersion({ override: config.bot.waVersion, fetchLive: fetchLatestWaWebVersion, fetchRepo: fetchLatestBaileysVersion, lastGood: waVersion.lastGood(app.state) }));
+      const shown = `${version ? version.join(".") : "bundled"} (${source})`;
+      if (shown !== lastVersionLog) log.info({ version: version ? version.join(".") : "bundled", source }, "WhatsApp Web version");
+      lastVersionLog = shown;
+      currentVersion = version;
     } catch (err) {
       log.error({ err }, "could not load the session");
       schedule(connect, backoff());
@@ -201,6 +211,7 @@ function createConnection(app, dispatcher, baileysLogger, { onOpen } = {}) {
       if (connection === "open") {
         attempt = 0;
         setState("open");
+        waVersion.remember(app.state, currentVersion);
         toParent({ type: "state", state: "open" });
         app.identity.link(current.user?.id, current.user?.lid);
         log.info({ as: maskJid(current.user?.id) }, "connected to WhatsApp");
@@ -226,6 +237,12 @@ function createConnection(app, dispatcher, baileysLogger, { onOpen } = {}) {
       } else if (status === DisconnectReason.forbidden) {
         delay = 5 * 60 * 1000;
         log.error("WhatsApp refused the connection (403). The account may be restricted.");
+      } else if (status === 405) {
+        // "Connection Failure": WhatsApp refuses the client, almost always an outdated WhatsApp Web version.
+        log.warn(
+          { status, version: currentVersion ? currentVersion.join(".") : "bundled", retryInMs: delay },
+          "WhatsApp refused this client (405), usually because the WhatsApp Web version is outdated. The version is looked up again on the next try; if this keeps happening, update Baileys or set WA_VERSION in .env.",
+        );
       } else {
         log.warn({ status, retryInMs: delay }, "connection closed; reconnecting");
       }

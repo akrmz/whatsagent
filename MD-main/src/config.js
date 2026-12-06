@@ -187,6 +187,11 @@ function buildConfig(env = process.env) {
     problems.push(`GITHUB_REPO must look like owner/repository (got "${githubRepo}")`);
   }
 
+  // The WhatsApp Web version to announce, only to override the automatic one (core/waversion.js).
+  const waVersionText = r.str("WA_VERSION");
+  const waVersion = waVersionText ? require("./core/waversion").parse(waVersionText) : null;
+  if (waVersionText && !waVersion) problems.push(`WA_VERSION must look like 2.3000.1057578925 (got "${waVersionText}")`);
+
   const isTty = Boolean(process.stdout.isTTY);
   const config = {
     bot: {
@@ -195,6 +200,7 @@ function buildConfig(env = process.env) {
       prefix,
       defaultMode: r.oneOf("MODE", "public", ["public", "private"]),
       markOnline: r.bool("MARK_ONLINE", true),
+      waVersion,
       stickerPack: r.str("STICKER_PACK", r.str("BOT_NAME", "WhatsApp Bot")),
       stickerAuthor: r.str("STICKER_AUTHOR", ""),
       timezone,
