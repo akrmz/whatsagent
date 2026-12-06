@@ -1,6 +1,6 @@
 {
   "name": "whatsapp-bot",
-  "version": "3.85.1",
+  "version": "3.86.0",
   "private": true,
   "description": "Multi-device WhatsApp bot built on Baileys, with auto-loaded commands and centralized permissions.",
   "main": "index.js",
@@ -17,7 +17,7 @@
   "license": "AGPL-3.0",
   "dependencies": {
     "@anthropic-ai/sdk": "0.131.0",
-    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "@whiskeysockets/baileys": "7.1.0",
     "jsqr": "1.4.0",
     "mumaker": "2.0.0",
     "node-webpmux": "3.2.1",

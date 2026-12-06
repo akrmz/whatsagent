@@ -26,9 +26,14 @@ function createMessageStore({ maxChats = 500, perChat = 20 } = {}) {
     return chats.get(jid) || [];
   }
 
-  /** Baileys getMessage(key) for retries. */
+  /**
+   * Baileys getMessage(key) for retries: only messages this bot sent. A retry request for a
+   * message it received would otherwise make the bot send someone else's message again, as its
+   * own (GHSA-mchp-4q3r-rw7m; Baileys 7.0.2 checks too).
+   */
   async function getMessage(key) {
-    const found = recent(key.remoteJid).find((m) => m.key.id === key.id);
+    if (!key?.fromMe) return undefined;
+    const found = recent(key.remoteJid).find((m) => m.key.id === key.id && m.key.fromMe);
     return found?.message || undefined;
   }
 

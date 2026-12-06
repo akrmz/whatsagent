@@ -16,7 +16,7 @@
   },
   "license": "AGPL-3.0",
   "dependencies": {
-    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "@whiskeysockets/baileys": "7.1.0",
     "awesome-phonenumber": "7.8.0",
     "express": "5.2.1",
     "helmet": "8.3.0",

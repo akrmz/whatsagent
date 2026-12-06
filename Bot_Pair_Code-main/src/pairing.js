@@ -6,12 +6,12 @@ import {
   makeWASocket,
   useMultiFileAuthState,
   makeCacheableSignalKeyStore,
-  fetchLatestBaileysVersion,
   DisconnectReason,
   Browsers,
 } from "@whiskeysockets/baileys";
 import { deliverLocal, deliverWhatsApp } from "./delivery.js";
 import { maskNumber } from "./logger.js";
+import { resolveWaVersion } from "./waversion.js";
 
 export class BusyError extends Error {}
 
@@ -28,12 +28,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * the session ends (delivered, failed or timed out).
  *
  * `socketFactory` and `fetchVersion` exist so tests can run without contacting WhatsApp or GitHub.
+ * fetchVersion reads the live WhatsApp Web version first (see waversion.js: an outdated one gets 405).
  */
 export function createPairingManager({
   config,
   logger,
   socketFactory = makeWASocket,
-  fetchVersion = fetchLatestBaileysVersion,
+  fetchVersion = resolveWaVersion,
 }) {
   const jobs = new Map();
   const activeNumbers = new Set();
