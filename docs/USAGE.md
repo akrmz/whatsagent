@@ -835,17 +835,17 @@ This list is generated from the command files themselves.
 | Command | Aliases | What it does | Who | Example |
 |---|---|---|---|---|
 | `.announce` | `.schedulemsg` `.announcement` | Schedules a message to this group — once or repeating — sent as plain text without mentioning anyone. Times use the bot's TIMEZONE. | group admins (groups) | `.announce every day at 08:00 Good morning everyone ☀️` |
-| `.antibadword` | – | Deletes messages from non-admins that contain bad words. Action: delete, kick or warn. The bot must be a group admin. | group admins (groups) | `.antibadword on` |
+| `.antibadword` | – | Deletes messages from non-admins that contain bad words. Action: delete, kick or warn. The bot must be a group admin. | group admins (groups) | `.antibadword` |
 | `.antilink` | – | Deletes links posted by non-admins. Action: delete, kick or warn. The bot must be a group admin. | group admins (groups) | `.antilink on` |
 | `.antispam` | `.antiflood` | Stops flooding: when a member sends more than N messages in S seconds, the extra messages are deleted and the member is warned or removed. Admins are never affected. The bot must be a group admin. | group admins (groups) | `.antispam on` |
-| `.antitag` | – | Deletes messages from non-admins that mention most of the group. Action: delete or kick. The bot must be a group admin. | group admins (groups) | `.antitag on` |
+| `.antitag` | – | Deletes messages from non-admins that mention most of the group. Action: delete or kick. The bot must be a group admin. | group admins (groups) | `.antitag` |
 | `.ban` | – | Stops a user from using the bot anywhere. Owners can never be banned. | owner, sudo | `.ban @someone` |
 | `.captcha` | `.verify` `.antibot` | New members who join by link must answer a small sum within a few minutes, or the bot removes them (stops spam bots). Their messages are deleted until they answer. Members added by an admin skip it. The bot must be a group admin. | group admins (groups) | `.captcha on` |
-| `.chatbot` | – | Turns the AI chatbot on or off in this group. When on, it answers messages that mention or reply to the bot. _Needs: ai._ | group admins (groups) | `.chatbot on` |
+| `.chatbot` | – | Turns the AI chatbot on or off in this group. When on, it answers messages that mention or reply to the bot. _Needs: ai._ | group admins (groups) | `.chatbot` |
 | `.clear` | – | Sends and immediately deletes a bot message (clears the chat preview). | everyone (groups) | `.clear` |
 | `.delete` | `.del` | Deletes recent messages: the replied message, the last N from a user, or the last N in the group (max 50, only messages the bot saw since it started). The bot must be a group admin. | group admins (groups) | `.del (reply)` |
 | `.delrules` | `.clearrules` | Removes this group's rules. | group admins (groups) | `.delrules` |
-| `.demote` | – | Removes admin rights from members. The bot must be a group admin. | group admins (groups) | `.demote @201012345678` |
+| `.demote` | – | Removes admin rights from members. The bot must be a group admin. | group admins (groups) | `.demote` |
 | `.disable` | `.cmdoff` | Turns commands off in this group (for everyone except the bot owner and sudo). .help and .enable can't be turned off. | group admins (groups) | `.disable sticker song` |
 | `.disabled` | `.offcommands` | Lists the commands turned off in this group. | everyone (groups) | `.disabled` |
 | `.enable` | `.cmdon` | Turns commands back on in this group. ".enable all" turns every one back on. | group admins (groups) | `.enable sticker` |
@@ -853,48 +853,48 @@ This list is generated from the command files themselves.
 | `.filters` | `.autoreplies` | Lists this group's auto-replies. | everyone (groups) | `.filters` |
 | `.gcschedule` | `.autoclose` `.groupschedule` | Closes the group every day at one time (only admins can write) and opens it at another. Times use the bot's TIMEZONE. The bot must be a group admin. | group admins (groups) | `.gcschedule close 23:00` |
 | `.goodbye` | – | Goodbye messages when members leave. Variables: {user}, {group}, {count}. | group admins (groups) | `.goodbye on` |
-| `.hidetag` | – | Like .tag but only mentions members who are not admins. | group admins (groups) | `.hidetag Meeting at 8 pm` |
+| `.hidetag` | – | Like .tag but only mentions members who are not admins. | group admins (groups) | `.hidetag` |
 | `.inactive` | `.silent` `.ghosts` | Lists members who haven't written in this group for N days (default 7). Nobody is mentioned or notified. Counting starts when the bot first sees the group. | group admins (groups) | `.inactive` |
-| `.kick` | – | Removes members from the group. The bot and its owners cannot be kicked. The bot must be a group admin. | group admins (groups) | `.kick @201012345678` |
+| `.kick` | – | Removes members from the group. The bot and its owners cannot be kicked. The bot must be a group admin. | group admins (groups) | `.kick` |
 | `.levelup` | `.levelmsg` | Turns level-up announcements in this group on or off (XP is always counted). ".levelup reset" clears all levels here. | group admins (groups) | `.levelup` |
 | `.link` | `.invite` `.grouplink` `.gclink` | Shows the group's invite link. The bot must be a group admin. | group admins (groups) | `.link` |
 | `.linkallow` | `.allowlink` `.antilinkallow` | Domains antilink lets through in this group (subdomains included). Without arguments, lists them. | group admins (groups) | `.linkallow youtube.com` |
 | `.lock` | – | Only admins can change the group name, photo and description. The bot must be a group admin. | group admins (groups) | `.lock` |
 | `.mute` | – | Only admins can send messages. Optionally unmute automatically after N minutes. The bot must be a group admin. | group admins (groups) | `.mute` |
-| `.promote` | – | Makes members group admins. The bot must be a group admin. | group admins (groups) | `.promote @201012345678` |
+| `.promote` | – | Makes members group admins. The bot must be a group admin. | group admins (groups) | `.promote` |
 | `.resetlink` | `.revoke` `.anularlink` | Revokes the group invite link and shows the new one. The bot must be a group admin. | group admins (groups) | `.resetlink` |
 | `.rules` | `.grouprules` `.qawanin` | Shows this group's rules (set by admins with .setrules; also #rules). Without rules set, shows the group description. | everyone (groups) | `.rules` |
-| `.setgdesc` | – | Changes the group description. The bot must be a group admin. | group admins (groups) | `.setgdesc Welcome to our study group` |
-| `.setgname` | – | Changes the group name. The bot must be a group admin. | group admins (groups) | `.setgname Study Group` |
+| `.setgdesc` | – | Changes the group description. The bot must be a group admin. | group admins (groups) | `.setgdesc` |
+| `.setgname` | – | Changes the group name. The bot must be a group admin. | group admins (groups) | `.setgname` |
 | `.setgpp` | – | Sets the group photo from the image or sticker you reply to. The bot must be a group admin. | group admins (groups) | `.setgpp` _(reply to an image)_ |
 | `.setrules` | `.addrules` | Sets this group's rules (text, or reply to a message). Members see them with .rules or #rules; add {rules} to the .welcome message to greet new members with them. | group admins (groups) | `.setrules 1. Be respectful
 2. No spam or ads
 3. Stay on topic` |
 | `.stopfilter` | `.delfilter` `.rmfilter` | Removes an auto-reply (".stopfilter all" removes every one). | group admins (groups) | `.stopfilter` |
-| `.tag` | – | Sends your text (or re-sends the replied message) while silently mentioning everyone. | group admins (groups) | `.tag Meeting at 8 pm` |
+| `.tag` | – | Sends your text (or re-sends the replied message) while silently mentioning everyone. | group admins (groups) | `.tag` |
 | `.tagall` | – | Mentions every member, one per line. | group admins (groups) | `.tagall` |
 | `.tagnotadmin` | – | Mentions every member who is not an admin. | group admins (groups) | `.tagnotadmin` |
-| `.unban` | – | Allows a banned user to use the bot again. | owner, sudo | `.unban @201012345678` |
+| `.unban` | – | Allows a banned user to use the bot again. | owner, sudo | `.unban` |
 | `.unlock` | – | Lets every member change the group name, photo and description. The bot must be a group admin. | group admins (groups) | `.unlock` |
 | `.unmute` | – | Lets everyone send messages again. The bot must be a group admin. | group admins (groups) | `.unmute` |
-| `.warn` | – | Warns a member. They are removed automatically at WARN_LIMIT warnings (default 3). The bot must be a group admin. | group admins (groups) | `.warn @201012345678` |
-| `.warnings` | – | Shows how many warnings a member has in this group. | everyone (groups) | `.warnings @201012345678` |
+| `.warn` | – | Warns a member. They are removed automatically at WARN_LIMIT warnings (default 3). The bot must be a group admin. | group admins (groups) | `.warn` |
+| `.warnings` | – | Shows how many warnings a member has in this group. | everyone (groups) | `.warnings` |
 | `.welcome` | – | Welcome messages when members join. Variables: {user}, {group}, {description}, {count}, {rules} (from .setrules). | group admins (groups) | `.welcome on` |
 
 ### Owner
 
 | Command | Aliases | What it does | Who | Example |
 |---|---|---|---|---|
-| `.anticall` | – | Rejects incoming calls and blocks the caller. | owner | `.anticall on` |
-| `.antidelete` | – | When someone deletes a message, sends you a copy (kept for 24 h, limited size). | owner | `.antidelete on` |
-| `.autoreact` | `.areact` `.autoreaction` | Reacts with ⏳ to every command message. | owner | `.autoreact on` |
-| `.autoread` | – | Marks every incoming message as read (except ones that mention the bot). | owner | `.autoread on` |
-| `.autostatus` | – | Automatically views contacts' statuses, and optionally reacts to them with 💚. | owner | `.autostatus react on` |
-| `.autotyping` | – | Shows a 'typing…' indicator when the bot receives messages. | owner | `.autotyping on` |
+| `.anticall` | – | Rejects incoming calls and blocks the caller. | owner | `.anticall` |
+| `.antidelete` | – | When someone deletes a message, sends you a copy (kept for 24 h, limited size). | owner | `.antidelete` |
+| `.autoreact` | `.areact` `.autoreaction` | Reacts with ⏳ to every command message. | owner | `.autoreact` |
+| `.autoread` | – | Marks every incoming message as read (except ones that mention the bot). | owner | `.autoread` |
+| `.autostatus` | – | Automatically views contacts' statuses, and optionally reacts to them with 💚. | owner | `.autostatus` |
+| `.autotyping` | – | Shows a 'typing…' indicator when the bot receives messages. | owner | `.autotyping` |
 | `.awaymsg` | `.offhours` `.outofoffice` | رد تلقائي خارج مواعيد العمل — an automatic reply to private messages from others, outside your working hours (or always), at most once per person every 12 hours. Groups, you and sudo users are never answered. | owner | `.awaymsg on شكراً لتواصلك 🙏 مواعيد العمل من 10 ص إلى 10 م وسنرد عليك أول ما نتاح.` |
 | `.backup` | – | Sends you a backup file of all bot settings and lists (mode, sudo, bans, group settings, notes, reminders, levels, listings, clients …) to restore later with .restore. ".backup full" also includes API keys set from chat and saved cookies; ".backup photos" sends the listing photos as a .tar.gz. The WhatsApp session is never included. | owner (private chat) | `.backup` |
 | `.block` | – | Blocks someone on the bot's WhatsApp account (they can't message or call it). Mention them, reply to them, or give the number. | owner | `.block` |
-| `.clearsession` | `.clearsesi` | Deletes cached encryption key files from the session folder (keeps creds.json). Only for fixing persistent 'waiting for this message' errors; restart the bot afterwards. | owner | `.clearsession confirm` |
+| `.clearsession` | `.clearsesi` | Deletes cached encryption key files from the session folder (keeps creds.json). Only for fixing persistent 'waiting for this message' errors; restart the bot afterwards. | owner | `.clearsession` |
 | `.cleartmp` | – | Deletes leftover temporary files. | owner, sudo | `.cleartmp` |
 | `.cookies` | `.listcookies` `.cookie` | Shows which sites have saved cookies, whether they contain a login, and when it expires (values are never shown). | owner | `.cookies` |
 | `.delcookie` | `.delcookies` `.rmcookie` | Deletes the saved cookies of a site (or all). | owner | `.delcookie youtube` |
@@ -906,10 +906,10 @@ This list is generated from the command files themselves.
 | `.join` | `.joingroup` | Makes the bot join a group from an invite link. | owner | `.join https://chat.whatsapp.com/AbCdEf123456` |
 | `.leave` | `.leavegc` `.exit` | Makes the bot leave this group. | owner (groups) | `.leave` |
 | `.leavegroup` | `.exitgroup` | Makes the bot leave a group by its number from .groups. | owner | `.leavegroup` |
-| `.mention` | – | Turns the automatic reply on or off for messages that mention the bot in groups. | owner | `.mention on` |
-| `.mode` | – | Public: everyone can use commands. Private: only owner and sudo (group moderation keeps working). | owner | `.mode private` |
+| `.mention` | – | Turns the automatic reply on or off for messages that mention the bot in groups. | owner | `.mention` |
+| `.mode` | – | Public: everyone can use commands. Private: only owner and sudo (group moderation keeps working). | owner | `.mode` |
 | `.numbers` | `.sessions` `.arqam` | More WhatsApp numbers, each its own bot: “add 2011…” runs this bot on another number too, with its own listings, clients and settings, and sends you its pairing code here; “code 2” a new code if it wasn't linked in time; “stop 2”, “start 2”, “restart 2”; “remove 2 confirm” stops it and moves its folder aside (nothing is deleted). Each extra number is managed from your chat with it, like this one. Owner only, in your private chat with the main bot. | owner (private chat) | `.numbers` |
-| `.pmblocker` | – | Blocks anyone who is not owner/sudo and messages the bot privately (they get a notice first). | owner | `.pmblocker on` |
+| `.pmblocker` | – | Blocks anyone who is not owner/sudo and messages the bot privately (they get a notice first). | owner | `.pmblocker` |
 | `.restart` | `.reboot` | Restarts the bot (needed for a few settings). Works when the bot runs under PM2 or Docker, which start it again. | owner | `.restart` |
 | `.restore` | – | Restores a backup made with .backup (reply to the file). Lists and settings in it replace the current ones; anything not in the backup is left alone. | owner (private chat) | `.restore` _(reply to a backup file) [confirm]_ |
 | `.setcookie` | `.setcookies` `.addcookie` | Saves login cookies for one site so downloads that need a login work (age-restricted/members YouTube, private Instagram …). Sites: youtube, tiktok, facebook, instagram, twitter, reddit, soundcloud, pinterest, vimeo, dailymotion, twitch, threads, snapchat. | owner (private chat) | `.setcookie youtube (caption of a cookies.txt file)` |
@@ -930,10 +930,10 @@ This list is generated from the command files themselves.
 | Command | Aliases | What it does | Who | Example |
 |---|---|---|---|---|
 | `.attp` | – | Makes an animated sticker of your text blinking in colours. _Needs: ffmpeg, font._ | everyone | `.attp hello` |
-| `.crop` | – | Like .sticker but crops the media to a square. | everyone | `.crop` _(send or reply to media)_ |
+| `.crop` | – | Like .sticker but crops the media to a square. | everyone | `.crop` |
 | `.emojimix` | `.emix` | Mixes two emojis into one sticker (Google Emoji Kitchen). _Needs: tenor._ | everyone | `.emojimix 😎+🥰` |
-| `.igs` | – | Turns the videos of an Instagram post into stickers. _Needs: ytdlp, ffmpeg._ | everyone | `.igs https://www.instagram.com/reel/C0abcdefghi/` |
-| `.igsc` | – | Like .igs but crops to a square. _Needs: ytdlp, ffmpeg._ | everyone | `.igsc https://www.instagram.com/reel/C0abcdefghi/` |
+| `.igs` | – | Turns the videos of an Instagram post into stickers. _Needs: ytdlp, ffmpeg._ | everyone | `.igs` |
+| `.igsc` | – | Like .igs but crops to a square. _Needs: ytdlp, ffmpeg._ | everyone | `.igsc` |
 | `.simage` | – | Converts the sticker you reply to into a picture. | everyone | `.simage` _(reply to a sticker)_ |
 | `.sticker` | `.s` | Turns an image, GIF or short video (first 6 s) into a sticker. Optionally give a pack name and author. Pictures work without ffmpeg. | everyone | `.sticker` |
 | `.take` | `.steal` | Re-labels the sticker you reply to with your own pack name. | everyone | `.take My Pack` |
@@ -1010,13 +1010,13 @@ This list is generated from the command files themselves.
 |---|---|---|---|---|
 | `.autodl` | `.autodownload` `.autovideo` | Automatic downloads in this group: when someone posts a TikTok, Instagram, Facebook, X, Threads, Snapchat, Pinterest or YouTube Shorts link, the bot replies with the video. One at a time, at most 30 an hour per group; failures only get a ❌ reaction. _Needs: ytdlp._ | group admins (groups) | `.autodl on` |
 | `.dl` | `.download` `.get` | Downloads the video (or SoundCloud audio) from a link on any supported site: youtube, tiktok, facebook, instagram, twitter, reddit, soundcloud, pinterest, vimeo, dailymotion, twitch, threads, snapchat. _Needs: ytdlp._ | everyone | `.dl https://x.com/…/status/…` |
-| `.facebook` | `.fb` | Downloads a public Facebook video. _Needs: ytdlp._ | everyone | `.facebook https://www.facebook.com/watch/?v=10153231379946729` |
-| `.instagram` | `.insta` `.ig` | Downloads the videos of a public Instagram post or reel (photos are not supported; private posts need YTDLP_COOKIES). _Needs: ytdlp._ | everyone | `.instagram https://www.instagram.com/reel/C0abcdefghi/` |
+| `.facebook` | `.fb` | Downloads a public Facebook video. _Needs: ytdlp._ | everyone | `.facebook` |
+| `.instagram` | `.insta` `.ig` | Downloads the videos of a public Instagram post or reel (photos are not supported; private posts need YTDLP_COOKIES). _Needs: ytdlp._ | everyone | `.instagram` |
 | `.song` | `.play` `.mp3` `.ytmp3` `.music` | Finds a song on YouTube (or uses your YouTube link) and sends it as audio. _Needs: ytdlp, ffmpeg._ | everyone | `.play adele hello` |
-| `.spotify` | – | Finds a track by name and sends it as audio (searched on YouTube; Spotify links are not downloaded). _Needs: ytdlp, ffmpeg._ | everyone | `.spotify con calma` |
-| `.tiktok` | `.tt` | Downloads a TikTok video. _Needs: ytdlp._ | everyone | `.tiktok https://www.tiktok.com/@scout2015/video/6718335390845095173` |
+| `.spotify` | – | Finds a track by name and sends it as audio (searched on YouTube; Spotify links are not downloaded). _Needs: ytdlp, ffmpeg._ | everyone | `.spotify` |
+| `.tiktok` | `.tt` | Downloads a TikTok video. _Needs: ytdlp._ | everyone | `.tiktok` |
 | `.twitter` | `.x` `.tw` | Downloads the videos of a post on X (Twitter). _Needs: ytdlp._ | everyone | `.twitter` |
-| `.video` | `.ytmp4` | Finds a video on YouTube (or uses your link) and sends it (max 720p, size and length limited). _Needs: ytdlp._ | everyone | `.video lofi beats` |
+| `.video` | `.ytmp4` | Finds a video on YouTube (or uses your link) and sends it (max 720p, size and length limited). _Needs: ytdlp._ | everyone | `.video` |
 | `.yts` | `.ytsearch` `.search` | Searches YouTube and lists the top results. Then send .play <number> or .video <number> to download one. _Needs: ytdlp._ | everyone | `.yts amr diab tamally maak` |
 
 ### AI
@@ -1038,22 +1038,22 @@ This list is generated from the command files themselves.
 | Command | Aliases | What it does | Who | Example |
 |---|---|---|---|---|
 | `.8ball` | – | Answers a yes/no question like a magic 8-ball. | everyone | `.8ball Will it rain tomorrow?` |
-| `.character` | – | A random, just-for-fun 'character analysis' of someone. | everyone | `.character @201012345678` |
+| `.character` | – | A random, just-for-fun 'character analysis' of someone. | everyone | `.character` |
 | `.china` | – | Same as .pies china. | everyone | `.china` |
-| `.compliment` | – | Compliments someone. | everyone | `.compliment @201012345678` |
+| `.compliment` | – | Compliments someone. | everyone | `.compliment` |
 | `.dare` | – | Gives a random dare. | everyone | `.dare` |
 | `.flip` | `.coin` `.coinflip` | Flips a coin. | everyone | `.flip` |
 | `.flirt` | – | Sends a random flirty line. | everyone | `.flirt` |
 | `.goodnight` | `.lovenight` `.gn` | Sends a good-night message. | everyone | `.goodnight` |
 | `.india` | – | Same as .pies india. | everyone | `.india` |
 | `.indonesia` | – | Same as .pies indonesia. | everyone | `.indonesia` |
-| `.insult` | – | Teases someone with a light-hearted roast. | everyone | `.insult @201012345678` |
+| `.insult` | – | Teases someone with a light-hearted roast. | everyone | `.insult` |
 | `.japan` | – | Same as .pies japan. | everyone | `.japan` |
 | `.korea` | – | Same as .pies korea. | everyone | `.korea` |
 | `.malaysia` | – | Same as .pies malaysia. | everyone | `.malaysia` |
 | `.meme` | – | Sends a random Cheems meme. | everyone | `.meme` |
 | `.pick` | `.choose` `.choice` | Picks one option at random. Separate options with commas or \|. | everyone | `.pick pizza, koshary, shawarma` |
-| `.pies` | – | Sends a random picture for a country: india, malaysia, thailand, china, indonesia, japan, korea, vietnam. | everyone | `.pies japan` |
+| `.pies` | – | Sends a random picture for a country: india, malaysia, thailand, china, indonesia, japan, korea, vietnam. | everyone | `.pies` |
 | `.random` | `.rand` `.rng` | Random whole number between two numbers (1-100 by default). | everyone | `.random` |
 | `.roll` | `.dice` | Rolls dice: 1 six-sided die by default, or NdM (up to 20 dice with up to 1000 sides). | everyone | `.roll` |
 | `.roseday` | – | Sends a Rose Day quote. | everyone | `.roseday` |
@@ -1066,26 +1066,26 @@ This list is generated from the command files themselves.
 
 | Command | Aliases | What it does | Who | Example |
 |---|---|---|---|---|
-| `.circle` | – | Crops the picture into a circle. | everyone | `.circle @201012345678` |
-| `.comrade` | – | Adds a comrade overlay. | everyone | `.comrade @201012345678` |
-| `.gay` | – | Adds a rainbow overlay. | everyone | `.gay @201012345678` |
-| `.glass` | – | Adds a broken-glass overlay. | everyone | `.glass @201012345678` |
-| `.heart` | – | Puts the picture in a heart. | everyone | `.heart @201012345678` |
-| `.horny` | – | Makes a joke 'horny licence' card. | everyone | `.horny @201012345678` |
-| `.jail` | – | Puts the picture behind bars. | everyone | `.jail @201012345678` |
-| `.lgbt` | – | Adds a rainbow flag overlay. | everyone | `.lgbt @201012345678` |
-| `.lolice` | – | Makes a joke 'police' meme. | everyone | `.lolice @201012345678` |
-| `.namecard` | – | Makes a name card. | everyone | `.namecard Ali\|01/01/2000\|Hello there` |
-| `.oogway` | – | Master Oogway quote meme. | everyone | `.oogway Yesterday is history` |
-| `.oogway2` | – | Master Oogway quote meme (style 2). | everyone | `.oogway2 Yesterday is history` |
-| `.passed` | – | Adds a GTA 'mission passed' overlay. | everyone | `.passed @201012345678` |
-| `.simp` | `.simpcard` | Makes a joke 'simp card'. | everyone | `.simp @201012345678` |
-| `.stupid` | `.itssostupid` `.iss` `.its-so-stupid` | Makes an 'it's so stupid' dog meme. | everyone | `.stupid im stupid` |
-| `.tonikawa` | – | Makes a Tonikawa anime frame. | everyone | `.tonikawa @201012345678` |
-| `.triggered` | – | Makes a 'triggered' meme. | everyone | `.triggered @201012345678` |
-| `.tweet` | – | Makes a fake tweet image. | everyone | `.tweet Ali\|ali\|Hello world\|dark` |
-| `.wasted` | `.waste` | Adds a GTA 'wasted' overlay. | everyone | `.wasted @201012345678` |
-| `.ytcomment` | – | Makes a fake YouTube comment image. | everyone | `.ytcomment ali\|Great video` |
+| `.circle` | – | Crops the picture into a circle. | everyone | `.circle` |
+| `.comrade` | – | Adds a comrade overlay. | everyone | `.comrade` |
+| `.gay` | – | Adds a rainbow overlay. | everyone | `.gay` |
+| `.glass` | – | Adds a broken-glass overlay. | everyone | `.glass` |
+| `.heart` | – | Puts the picture in a heart. | everyone | `.heart` |
+| `.horny` | – | Makes a joke 'horny licence' card. | everyone | `.horny` |
+| `.jail` | – | Puts the picture behind bars. | everyone | `.jail` |
+| `.lgbt` | – | Adds a rainbow flag overlay. | everyone | `.lgbt` |
+| `.lolice` | – | Makes a joke 'police' meme. | everyone | `.lolice` |
+| `.namecard` | – | Makes a name card. | everyone | `.namecard` |
+| `.oogway` | – | Master Oogway quote meme. | everyone | `.oogway` |
+| `.oogway2` | – | Master Oogway quote meme (style 2). | everyone | `.oogway2` |
+| `.passed` | – | Adds a GTA 'mission passed' overlay. | everyone | `.passed` |
+| `.simp` | `.simpcard` | Makes a joke 'simp card'. | everyone | `.simp` |
+| `.stupid` | `.itssostupid` `.iss` `.its-so-stupid` | Makes an 'it's so stupid' dog meme. | everyone | `.stupid` |
+| `.tonikawa` | – | Makes a Tonikawa anime frame. | everyone | `.tonikawa` |
+| `.triggered` | – | Makes a 'triggered' meme. | everyone | `.triggered` |
+| `.tweet` | – | Makes a fake tweet image. | everyone | `.tweet` |
+| `.wasted` | `.waste` | Adds a GTA 'wasted' overlay. | everyone | `.wasted` |
+| `.ytcomment` | – | Makes a fake YouTube comment image. | everyone | `.ytcomment` |
 
 ### Anime
 
@@ -1106,8 +1106,8 @@ This list is generated from the command files themselves.
 
 | Command | Aliases | What it does | Who | Example |
 |---|---|---|---|---|
-| `.answer` | – | Answers the current trivia question. | everyone | `.answer Paris` |
-| `.guess` | – | Guesses a letter in the current hangman game. | everyone | `.guess e` |
+| `.answer` | – | Answers the current trivia question. | everyone | `.answer` |
+| `.guess` | – | Guesses a letter in the current hangman game. | everyone | `.guess` |
 | `.hangman` | – | Starts a game of hangman in this chat. Guess with .guess <letter>. | everyone | `.hangman` |
 | `.leaderboard` | `.lb` `.top` `.levels` | The 10 most active members of this group by XP. | everyone (groups) | `.leaderboard` |
 | `.mathquiz` | `.quiz` `.mquiz` | A quick maths question: the first person to send the right number within 30 seconds wins points (easy 1, medium 2, hard 3). ".mathquiz top" shows the leaderboard. | everyone | `.mathquiz` |
@@ -1157,6 +1157,7 @@ cp MD-main/.env.example MD-main/.env
 | `PREFIX` | `.` | Command prefix (1–3 characters) |
 | `MODE` | `public` | Starting mode; later `.mode` changes are remembered |
 | `MARK_ONLINE` | `true` | Show the bot as online |
+| `WA_VERSION` | empty (automatic) | WhatsApp Web version to announce, like `2.3000.1057578925`. Only if WhatsApp keeps refusing the connection with 405; see TROUBLESHOOTING. |
 | `STICKER_PACK` / `STICKER_AUTHOR` | bot name / empty | Sticker metadata |
 | `PAIRING_NUMBER` | empty | Number to pair from the terminal (prints a pairing code) |
 | `SESSION_DIR` | `session` | WhatsApp login (keep private, back up) |

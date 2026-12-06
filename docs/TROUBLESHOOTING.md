@@ -77,6 +77,23 @@ Two programs are using the same session: two bot processes, an old copy of the b
 ### Constant `connection closed; reconnecting`
 Usually network trouble. The bot waits longer between each attempt, up to 60 s. If it never connects, check the server's internet access (`curl -I https://web.whatsapp.com`) and the time (`timedatectl`; the clock must be correct).
 
+### `WhatsApp refused this client (405)` (or `connection closed` with `"status":405` in a loop)
+WhatsApp refuses clients it considers too old, and refuses them on every retry. Restarting doesn't help. The session is still paired; you don't need to pair again.
+
+Since 3.85.1 the bot looks up the WhatsApp Web version on every connection and logs it (`"msg":"WhatsApp Web version"`, with `source`), in this order:
+1. `WA_VERSION` from `.env`;
+2. the live version from `web.whatsapp.com`;
+3. Baileys' published one, only if it says it is current;
+4. the last version that connected;
+5. the one bundled with Baileys.
+
+Up to 3.85.0 it used only Baileys' lookup. In December 2026 Baileys moved its repository, so that lookup failed (404) and handed back its bundled version. WhatsApp started refusing that version on 2026-12-05: a 405 loop on every server.
+
+If it still says 405:
+- **Check the source.** It should be `web.whatsapp.com`. If it's `bundled` or `last working`, the server can't reach it; test with `curl -sI https://web.whatsapp.com/sw.js`.
+- **Set the version yourself:** `WA_VERSION=2.3000.<number>` in `.env`, then `pm2 restart whatsapp-bot`. The current number is the `client_revision` in `https://web.whatsapp.com/sw.js`.
+- **Update Baileys** when a release fixes it, then remove `WA_VERSION`.
+
 ### `WhatsApp refused the connection (403)`
 The account may be restricted or banned by WhatsApp. Check the phone. The bot retries every 5 minutes.
 

@@ -2,6 +2,31 @@
 
 All notable changes. Finding IDs (P-01, B-02, …) refer to [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md).
 
+## 3.85.1 — 2026-12-06
+
+### Fixed — the bot couldn't connect: `405` in a loop
+- **What happened:** from 2026-12-05, every connection closed with `status 405` and the bot retried forever. The session was still paired.
+  - The bot took its WhatsApp Web version from Baileys' `fetchLatestBaileysVersion()`. After Baileys moved its repository, that lookup fails with 404 and hands back the version bundled with the package (`2.3000.1043857760` in 7.0.0-rc14). WhatsApp refuses that version as too old ("Connection Failure"), so every retry sent it again.
+  - Upstream: WhiskeySockets/Baileys#2987, #2943.
+- **Now** the version is looked up on every connection, the first good one winning:
+  1. `WA_VERSION` from `.env` (new, optional, for emergencies);
+  2. the live version from `web.whatsapp.com` (`fetchLatestWaWebVersion`);
+  3. Baileys' published version, only if it says it is current;
+  4. the last version that connected (saved);
+  5. the bundled one.
+  - Each lookup gives up after 10 seconds; Baileys' own requests had no time limit.
+- **Logs:** the version and where it came from are logged when they change (`"msg":"WhatsApp Web version"`). A 405 now says what it usually means and what to do, with the version that was refused.
+- `docs/TROUBLESHOOTING.md` has a 405 section, and `.env.example` and the settings table list `WA_VERSION`.
+
+### Checked
+- 4 tests (498 in total). They cover:
+  - the order: live first, Baileys' lookup only when current, the last working version before the bundled one, nonsense ignored;
+  - the December failure itself (live down and a 404 from Baileys);
+  - `WA_VERSION` overriding, and a malformed one stopping the start with a clear message;
+  - a hanging lookup timed out;
+  - the version remembered when a connection opens.
+- Not tried against WhatsApp from here (the project doesn't connect to WhatsApp in tests). The server's log shows the version and its source on the next start.
+
 ## 3.85.0 — 2026-10-12
 
 ### Fixed — "هبعتهالك أول ما توصل" was a promise nobody kept
