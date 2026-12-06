@@ -21,6 +21,18 @@ To check the configuration without connecting to WhatsApp, run `npm run check` i
 ### `Node.js 22.12 or newer is required`
 Install Node 22 ([DEPLOYMENT.md §5.1](DEPLOYMENT.md#51-install-nodejs-22-ffmpeg-fonts-git-and-yt-dlp)) and check with `node --version`.
 
+### After the update to 3.86.0 (Baileys 7.1.0)
+3.86.0 moved both services from 7.0.0-rc14 to 7.1.0, mainly for security fixes (see SECURITY_AUDIT.md).
+- **Your existing session keeps working.** There's no need to pair again.
+- 7.1.0 keeps a `.bak` copy next to some session files when it writes them, so the session folder grows a little.
+- If a session file is damaged, 7.1.0 stops with `AuthFileCorruptError` instead of carrying on with a broken session. The log shows `could not load the session` and the bot keeps retrying. Restore the session folder from a backup, or pair again.
+- **If the bot doesn't connect or misbehaves after the update,** go back to rc14:
+```bash
+cd ~/whatsapp-bot && git fetch --tags && git checkout baileys-7.0.0-rc14-last -- MD-main/package.json MD-main/package-lock.json Bot_Pair_Code-main/package.json Bot_Pair_Code-main/package-lock.json
+cd MD-main && npm ci --omit=dev && pm2 restart whatsapp-bot
+```
+  rc14 has known security holes, so treat this as temporary and tell the developer.
+
 ### After the update to 3.0.0 (Baileys 7)
 3.0.0 moved both services from Baileys 6.7.24 to 7.0.0-rc14, the version Baileys now calls "latest" (6.7.24 is "legacy").
 - **Your existing session keeps working**: 7.0 reads sessions saved by 6.7.24, so there's no need to pair again. It adds a few files to the session folder (LID mappings, device lists).

@@ -2,6 +2,37 @@
 
 All notable changes. Finding IDs (P-01, B-02, …) refer to [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md).
 
+## 3.86.0 — 2026-12-06
+
+### Security — Baileys 7.0.0-rc14 → 7.1.0 in both services
+- **Why now:** Baileys 7.0.2 fixed six advisories that affect rc14, three of them High:
+  - a man in the middle could pose as WhatsApp's server in the connection handshake;
+  - retry requests could make the bot re-send a message it received, as its own;
+  - crafted media or messages could crash the bot.
+  - It also fixed media downloads following hosts chosen by the sender, link previews reaching private addresses, and libsignal logging key material.
+  - 7.1.0 is the current release. Details: docs/SECURITY_AUDIT.md.
+- **Retries:** the message store now answers Baileys' retries with the bot's own messages only. Before, it could hand over any recent message, including received ones, which is the hole in GHSA-mchp-4q3r-rw7m.
+- **Other libraries:** `ws`, `undici` and `follow-redirects` were updated in the bot, and `ws`, `body-parser` and `qs` in the pairing service. `npm audit` now finds no known vulnerabilities in either.
+- **Pairing service:** it gets the same fix as the bot in 3.85.1. It reads the live WhatsApp Web version, since Baileys' own lookup has been broken and pairing would have hit 405.
+- **Before installing,** the new package and its new dependencies (`@whiskeysockets/baileys-core`, `libsignal` 7, `protococktail`) were downloaded and read.
+  - All come from the Baileys maintainers.
+  - None runs anything at install time.
+  - Nothing reaches outside WhatsApp's hosts.
+- **The session carries over.** Key files keep their names (rc14 already wrote `:` as `-`), and libsignal 7 keeps the session format, so there's no need to pair again.
+- **Rollback:** the tag `baileys-7.0.0-rc14-last` marks the last rc14 release; steps in docs/TROUBLESHOOTING.md.
+
+### Checked
+- 3 tests in the bot (501 in total) and 2 in the pairing service (20 in total). They cover:
+  - the installed version and libsignal 7;
+  - retries refusing received messages, and a forged "from me" key;
+  - rc14-named key files (group sender keys, sessions, LID mappings) found by 7.1.0, and new ones written the same way;
+  - the pairing service's version order and its time limit.
+- All 498 earlier bot tests pass unchanged on 7.1.0.
+- **Deployed and checked on the server (2026-12-06):**
+  - it connected with the existing session, with no new pairing, using version 2.3000.1057592915 read from web.whatsapp.com;
+  - messages arrived and commands were answered;
+  - no warnings or decryption errors, at 168 MB of memory.
+
 ## 3.85.1 — 2026-12-06
 
 ### Fixed — the bot couldn't connect: `405` in a loop

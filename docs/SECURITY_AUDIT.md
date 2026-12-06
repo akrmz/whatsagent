@@ -18,7 +18,7 @@ Every finding below was fixed in 2.0.0, except the items that need **you** ("Act
 | B-12, B-15 chatbot | Fixed: only the triggering message is sent, neutral persona |
 | B-13 `.vv` | Owner only (your decision) |
 | B-14 hot reload, B-16 promo | Removed |
-| D-01, D-02 dependencies | Fixed: 0 known vulnerabilities, everything pinned, lockfiles committed. Baileys 6.7.24 in both services until 2.33.0; 7.0.0-rc14 from 3.0.0 (owner's decision), reviewed: no install-time scripts besides a Node version check, its new dependencies (`libsignal` 6.0.0 from npm, `whatsapp-rust-bridge` WebAssembly) make no network or shell calls in their JavaScript, and nothing is installed from git any more |
+| D-01, D-02 dependencies | Fixed: 0 known vulnerabilities, everything pinned, lockfiles committed. Baileys 7.1.0 from 3.86.0 (rc14 had 3 High advisories, see the 3.86.0 note); 6.7.24 in both services until 2.33.0; 7.0.0-rc14 from 3.0.0 (owner's decision), reviewed: no install-time scripts besides a Node version check, its new dependencies (`libsignal` 6.0.0 from npm, `whatsapp-rust-bridge` WebAssembly) make no network or shell calls in their JavaScript, and nothing is installed from git any more |
 | R-01 .gitignore | Fixed (root `.gitignore`) |
 | R-02 reconnect/logout/shutdown | Fixed: `src/core/connection.js`, graceful shutdown |
 | R-04 correctness bugs | Fixed or removed with the old router |
@@ -427,6 +427,29 @@ Locations only (values intentionally omitted):
 - **What was wrong:** with `.channel add <link> auto` and `.agent autoblast on`, any post that read as a property became a listing, then a campaign to matching clients 30 minutes later, with no one looking at it. The description kept the post's links. Whoever posts in that channel (its admins, perhaps not the agent) could send the agent's clients a payment link, or show it to anyone who asked for the listing (`#12`, the catalogue).
 - **Fix:** a post added by `auto` never starts a campaign. The notice says "📣 بعد ما تراجعها ابعتها للعملاء: .blast 12". Links other than Google Maps are removed from its description (`newlisting.withoutLinks`; a Maps link still becomes the pin). Drafts saved by hand (`.drafts save`) keep their text, since the owner saw it in the review.
 - **Tests:** `test/channelsafety.test.js` (fails on the code before the fix).
+
+### Note — Baileys 7.0.0-rc14 → 7.1.0 (3.86.0)
+- **Why:** Baileys 7.0.2 (2026-12-04) fixed advisories that affect rc14:
+  - **High:** GHSA-xq6x-f65q-gm4j, the Noise handshake accepted server certificates not signed by WhatsApp, so a man in the middle was possible.
+  - **High:** GHSA-mchp-4q3r-rw7m, retry receipts could make the account re-send messages it received, as its own.
+  - **High:** GHSA-mpch-h3qj-2v56, remotely triggerable crashes from media downloads and malformed stanzas.
+  - **Medium:** GHSA-j837-5w38-8ccf (media host chosen by the sender, MAC unchecked) and GHSA-cwvh-p3gm-x27q (SSRF through link previews).
+  - **Low:** GHSA-6v5f-rv4q-qmqr (auth files outside the folder, Windows only).
+  - libsignal also stopped logging session key material (GHSA-26m9-5cgg-jg63).
+  - 7.1.0 is the current release.
+- **Our side of GHSA-mchp:** the message store's `getMessage` returned any recent message, received ones included (they're kept for `.delete`). It now returns only the bot's own (`key.fromMe`), so a crafted retry can't make the bot repeat someone else's message even if the library check failed.
+- **Supply chain:** the 7.1.0 package and its new dependencies were downloaded and read before installing.
+  - The new dependencies are `@whiskeysockets/baileys-core` 0.6.0, `libsignal` 7.0.0 and `protococktail` 1.1029496320.1; `whatsapp-rust-bridge` is gone. All are published by the Baileys maintainers (purpshell, auties00, shelltear) from the Baileys repository.
+  - None has install scripts; Baileys' own `preinstall` is still only a Node version check.
+  - No `eval` or `new Function`, and no `process.env` reads. The only `child_process` use is the ffmpeg video thumbnail, as in rc14.
+  - The only URLs outside WhatsApp's hosts are inside a WhatsApp configuration data file (`data/abprops.js`) and the broken GitHub version lookup, which 3.85.1 already bypasses.
+- **The session carries over:**
+  - rc14 already wrote `:` as `-` in key file names; 7.1.0 adds only `\`. The server's 7,496 session files contain neither.
+  - libsignal 7 keeps the session format; Baileys tested sessions from rc10–rc14.
+  - A test reads rc14-named key files with 7.1.0.
+- **Other libraries:** `ws` (Baileys' WebSocket: pong-flood DoS), `undici` (TLS validation bypass and several DoS) and `follow-redirects` (credentials across redirects) were updated within their ranges, and `body-parser`, `qs` and `ws` in the pairing service. `npm audit --omit=dev` reports 0 vulnerabilities in both services.
+- **The pairing service** used the broken version lookup (3.85.1 fixed only the bot); it now reads the live version first too (`Bot_Pair_Code-main/src/waversion.js`).
+- **Tests:** `test/baileys71.test.js`, `Bot_Pair_Code-main/test/waversion.test.js`.
 
 ### Design note — promised media sent later (3.85.0)
 - **What is kept:** the chat of each client who asked for a listing's missing photos, video or pin, with when they asked (`media-wait.json`). This is client data in DATA_DIR.

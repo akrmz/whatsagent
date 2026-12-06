@@ -22,7 +22,7 @@ Each decision has a recommended default. Reply "approve" to accept all defaults,
 | 4 | **Global `.ban`** (B-11) | owner/sudo only / per-group bans by group admins | **owner/sudo only.** Group admins already have `.kick`, `.warn` and antilink. |
 | 5 | **Features that upload user images to public hosts or send chat text to third parties** (`.tourl`, `.remini`, `.removebg`, misc canvas commands, `.chatbot`) | keep enabled / disabled unless turned on in `.env` | **Keep enabled, except `.chatbot`, which defaults off.** Each one is marked "uses external service" in `.help`. The chatbot no longer sends history. |
 | 6 | **Tech stack** (see §4) | stay JavaScript + JSON files / TypeScript / SQLite | **Stay JavaScript + JSON files** (with atomic writes) for this pass. TypeScript and SQLite are offered as later, separate steps. |
-| 7 | **Baileys version** (D-02) | both services pinned to `7.0.0-rc14` / both pinned to `6.7.24` | **Both on `7.0.0-rc14`, pinned exactly.** The bot code already depends on v7 LID handling. It is a release candidate (the npm "latest" tag), which the docs will state. |
+| 7 | **Baileys version** (D-02) — now 7.1.0 (3.86.0, security fixes) | both services pinned to `7.0.0-rc14` / both pinned to `6.7.24` | **Both on `7.0.0-rc14`, pinned exactly.** The bot code already depends on v7 LID handling. It is a release candidate (the npm "latest" tag), which the docs will state. |
 
 ## 1. Ordered changes
 
